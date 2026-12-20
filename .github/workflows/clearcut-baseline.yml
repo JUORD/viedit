@@ -57,14 +57,14 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "b9e6430daba1fb781dc7bb9a1c532a78b63228dd"
           java -version
-          ./gradlew --version
+          bash ./gradlew --version
           test -f gradle/verification-metadata.xml
           test -f third_party/ffmpeg-kit-next/ffmpeg-kit-next-8.1.0.aar
 
       - name: Run strict QA tests, lint, and APK build
         working-directory: clearcut
         run: |
-          ./gradlew \
+          bash ./gradlew \
             :app:testQaUnitTest \
             :app:lintQa \
             :app:assembleQa \
