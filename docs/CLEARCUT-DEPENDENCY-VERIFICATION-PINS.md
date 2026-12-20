@@ -5,10 +5,10 @@
 The CI job checks out ClearCut at immutable commit
 `b9e6430daba1fb781dc7bb9a1c532a78b63228dd`. That upstream commit's
 `gradle/verification-metadata.xml` is incomplete for a cold cache: Gradle
-strict mode reports five metadata files without recorded SHA-256 values.
+strict mode reports five metadata files without recorded SHA-256 values. The first strict QA build then exposed one additional legacy BOM version whose artifact was not present in the upstream manifest.
 
 This repository does **not** change the upstream repository or its pinned commit.
-The CI-only script `scripts/patch-clearcut-verification.py` adds only the five
+The CI-only script `scripts/patch-clearcut-verification.py` adds only the six
 missing SHA-256 entries to the temporary checkout before the strict build.
 It refuses to overwrite a conflicting existing pin and checks that metadata
 verification remains enabled. The Gradle command continues to use
@@ -23,8 +23,9 @@ verification remains enabled. The Gradle command continues to use
 | `org.junit:junit-bom:5.11.0-M2` Gradle module | `86477abcf490d6ca059aa9973cb108d22a506f49d1a5569bb32cc6cbf43c2cce` |
 | `org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.10` Gradle module | `e4b7dd0b5570aa7ae6597d1f479bcea94e78e12735fa86f80afa95e7014efed6` |
 | `org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.10` POM | `c0a5a21a4e6eec4d8bb6a2c491fac42f35ab9f08dd2af6bedb085715ac805296` |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2` POM | `faf0c6538e53ddc0499a63664d8e763c216580b2e18e722ccbdf1b431a6afe26` |
 
-The values were cross-checked against multiple independent public Gradle
+The coroutines BOM hash is independently present in public Gradle verification manifests from Apache Airflow and Tor Browser Build, both identifying the exact Maven Central POM URL. The values were cross-checked against multiple independent public Gradle
 verification manifests. The JUnit module hashes are also recorded in public
 dependency-provenance reports as matching Maven Central checksum sidecars;
 the Guava POM hash is independently corroborated against Maven Central's
