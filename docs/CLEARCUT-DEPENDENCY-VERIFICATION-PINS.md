@@ -5,10 +5,10 @@
 The CI job checks out ClearCut at immutable commit
 `b9e6430daba1fb781dc7bb9a1c532a78b63228dd`. That upstream commit's
 `gradle/verification-metadata.xml` is incomplete for a cold cache: Gradle
-strict mode reports five metadata files without recorded SHA-256 values. The first strict QA build then exposed two additional legacy BOM versions whose artifacts were not present in the upstream manifest: 1.10.2 and 1.8.0.
+strict mode reports five metadata files without recorded SHA-256 values. Subsequent strict QA attempts exposed additional artifacts missing from the upstream manifest, including two legacy coroutines BOM versions, the Linux AAPT2 JAR, and the Groovy 4.0.29 BOM POM.
 
 This repository does **not** change the upstream repository or its pinned commit.
-The CI-only script `scripts/patch-clearcut-verification.py` adds only the seven
+The CI-only script `scripts/patch-clearcut-verification.py` adds only the nine
 missing SHA-256 entries to the temporary checkout before the strict build.
 It refuses to overwrite a conflicting existing pin and checks that metadata
 verification remains enabled. The Gradle command continues to use
@@ -25,7 +25,7 @@ verification remains enabled. The Gradle command continues to use
 | `org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.10` POM | `c0a5a21a4e6eec4d8bb6a2c491fac42f35ab9f08dd2af6bedb085715ac805296` |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.8.0` POM | `1239e9dbe1397cd5971342956b2511bc3ace7b641842e4372a088dcfa8b9ad55` |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2` POM | `faf0c6538e53ddc0499a63664d8e763c216580b2e18e722ccbdf1b431a6afe26` |
-| `com.android.tools.build:aapt2:9.4.1-15978811` Linux JAR | `f5bebd466ecf14d341fd465f2756a16d86052f29eb4532003d5ff7bcffd08de5` |
+| `com.android.tools.build:aapt2:9.4.1-15978811` Linux JAR | `f5bebd466ecf14d341fd465f2756a16d86052f29eb4532003d5ff7bcffd08de5` |\n| `org.apache.groovy:groovy-bom:4.0.29` POM | `c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9` |
 
 The coroutines BOM hashes for versions 1.8.0 and 1.10.2 are independently present in public Gradle verification manifests, including Apache JMeter and Tor Browser Build, identifying the exact Maven Central POM URL. The AAPT2 Linux JAR hash is independently repeated across multiple public Gradle verification manifests; one explicitly attributes it to the Google Maven `.sha256` sidecar and a separate tooling manifest records the same value alongside the exact Google Maven download URL. The values were cross-checked against multiple independent public Gradle
 verification manifests. The JUnit module hashes are also recorded in public
@@ -52,3 +52,4 @@ Additional AAPT2 corroboration:
 - [Independent verification record with Google Maven sidecar provenance](https://github.com/MeshLive/meshlive-android/blob/21d7a4cc972641cad9b25a8e2723b87c2494ef86/gradle/verification-metadata.xml)
 - [Independent tooling manifest with the exact Linux JAR URL and SHA-256](https://github.com/BlackHu-art/ADBLab/blob/d501ed11e426a6f2f5d81f17b2a5ab00e762eadb/utils/tool_manifest.py)
 - [Independent verification record](https://github.com/briar/briar/blob/8d30232061ceed195e9e1a3cfab07fd79a600b01/gradle/verification-metadata.xml)
+\nAdditional Groovy BOM corroboration:\n\n- [Signal libsignal verification manifest](https://github.com/signalapp/libsignal/blob/8e12b1526f34313ca1d5a59dcea355e47caecde8/java/gradle/verification-metadata.xml)\n- [Jigsaw-Code Intra verification manifest](https://github.com/Jigsaw-Code/Intra/blob/7bc64a4867ea7531d5f9b27c8169efedb3baea8d/Android/gradle/verification-metadata.xml)\n- [Guardian Project Tor Android verification manifest](https://github.com/guardianproject/tor-android/blob/main/gradle/verification-metadata.xml)\n
