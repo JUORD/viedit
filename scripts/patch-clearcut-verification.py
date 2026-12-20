@@ -34,6 +34,9 @@ PINS = [
     ("org.jetbrains.kotlin", "kotlin-gradle-plugins-bom", "2.2.10",
      "kotlin-gradle-plugins-bom-2.2.10.pom",
      "c0a5a21a4e6eec4d8bb6a2c491fac42f35ab9f08dd2af6bedb085715ac805296"),
+    ("org.jetbrains.kotlinx", "kotlinx-coroutines-bom", "1.10.2",
+     "kotlinx-coroutines-bom-1.10.2.pom",
+     "faf0c6538e53ddc0499a63664d8e763c216580b2e18e722ccbdf1b431a6afe26"),
 ]
 
 def component_pattern(group: str, name: str, version: str):
