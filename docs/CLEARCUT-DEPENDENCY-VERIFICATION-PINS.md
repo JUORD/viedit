@@ -25,8 +25,9 @@ verification remains enabled. The Gradle command continues to use
 | `org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.10` POM | `c0a5a21a4e6eec4d8bb6a2c491fac42f35ab9f08dd2af6bedb085715ac805296` |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.8.0` POM | `1239e9dbe1397cd5971342956b2511bc3ace7b641842e4372a088dcfa8b9ad55` |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2` POM | `faf0c6538e53ddc0499a63664d8e763c216580b2e18e722ccbdf1b431a6afe26` |
+| `com.android.tools.build:aapt2:9.4.1-15978811` Linux JAR | `f5bebd466ecf14d341fd465f2756a16d86052f29eb4532003d5ff7bcffd08de5` |
 
-The coroutines BOM hashes for versions 1.8.0 and 1.10.2 are independently present in public Gradle verification manifests, including Apache JMeter and Tor Browser Build, identifying the exact Maven Central POM URL. The values were cross-checked against multiple independent public Gradle
+The coroutines BOM hashes for versions 1.8.0 and 1.10.2 are independently present in public Gradle verification manifests, including Apache JMeter and Tor Browser Build, identifying the exact Maven Central POM URL. The AAPT2 Linux JAR hash is independently repeated across multiple public Gradle verification manifests; one explicitly attributes it to the Google Maven `.sha256` sidecar and a separate tooling manifest records the same value alongside the exact Google Maven download URL. The values were cross-checked against multiple independent public Gradle
 verification manifests. The JUnit module hashes are also recorded in public
 dependency-provenance reports as matching Maven Central checksum sidecars;
 the Guava POM hash is independently corroborated against Maven Central's
@@ -44,3 +45,10 @@ Representative records:
 These are checksum corroborations, not a claim that the ClearCut upstream
 source was rebuilt or that an APK has been produced. Any artifact whose bytes
 do not match these pins will still fail strict verification.
+
+
+Additional AAPT2 corroboration:
+
+- [Independent verification record with Google Maven sidecar provenance](https://github.com/MeshLive/meshlive-android/blob/21d7a4cc972641cad9b25a8e2723b87c2494ef86/gradle/verification-metadata.xml)
+- [Independent tooling manifest with the exact Linux JAR URL and SHA-256](https://github.com/BlackHu-art/ADBLab/blob/d501ed11e426a6f2f5d81f17b2a5ab00e762eadb/utils/tool_manifest.py)
+- [Independent verification record](https://github.com/briar/briar/blob/8d30232061ceed195e9e1a3cfab07fd79a600b01/gradle/verification-metadata.xml)
