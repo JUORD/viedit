@@ -40,6 +40,9 @@ PINS = [
     ("org.jetbrains.kotlinx", "kotlinx-coroutines-bom", "1.10.2",
      "kotlinx-coroutines-bom-1.10.2.pom",
      "faf0c6538e53ddc0499a63664d8e763c216580b2e18e722ccbdf1b431a6afe26"),
+    ("com.android.tools.build", "aapt2", "9.4.1-15978811",
+     "aapt2-9.4.1-15978811-linux.jar",
+     "f5bebd466ecf14d341fd465f2756a16d86052f29eb4532003d5ff7bcffd08de5"),
 ]
 
 def component_pattern(group: str, name: str, version: str):
