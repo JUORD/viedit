@@ -43,6 +43,9 @@ PINS = [
     ("com.android.tools.build", "aapt2", "9.4.1-15978811",
      "aapt2-9.4.1-15978811-linux.jar",
      "f5bebd466ecf14d341fd465f2756a16d86052f29eb4532003d5ff7bcffd08de5"),
+    ("org.apache.groovy", "groovy-bom", "4.0.29",
+     "groovy-bom-4.0.29.pom",
+     "c24277dec93f146bcda25f5ae4391d6527e384e2132efa32184c1e852b42bca9"),
 ]
 
 def component_pattern(group: str, name: str, version: str):
