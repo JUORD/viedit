@@ -101,13 +101,17 @@ for group, name, version, artifact, digest in PINS:
 # Validate XML well-formedness and exact resulting pins without reserializing it.
 import xml.etree.ElementTree as ET
 root = ET.fromstring(text)
-if root.find("./components") is None:
+ns = {"g": "https://schema.gradle.org/dependency-verification"}
+if root.find("./g:components", ns) is None:
     raise SystemExit("Unexpected verification metadata schema.")
 for group, name, version, artifact, digest in PINS:
-    component = root.find(f"./components/component[@group='{group}'][@name='{name}'][@version='{version}']")
+    component = root.find(
+        f"./g:components/g:component[@group='{group}'][@name='{name}'][@version='{version}']",
+        ns,
+    )
     if component is None:
         raise SystemExit(f"Missing component after patch: {group}:{name}:{version}")
-    artifact_node = component.find(f"./artifact[@name='{artifact}']/sha256")
+    artifact_node = component.find(f"./g:artifact[@name='{artifact}']/g:sha256", ns)
     if artifact_node is None or artifact_node.attrib.get("value") != digest:
         raise SystemExit(f"Pin validation failed: {artifact}")
 
