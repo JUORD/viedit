@@ -22,6 +22,12 @@ jobs:
     timeout-minutes: 90
 
     steps:
+      - name: Check out Viedit CI policy
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: viedit
+          persist-credentials: false
+
       - name: Check out pinned upstream source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -60,6 +66,10 @@ jobs:
           bash ./gradlew --version
           test -f gradle/verification-metadata.xml
           test -f third_party/ffmpeg-kit-next/ffmpeg-kit-next-8.1.0.aar
+
+      - name: Add reviewed supplemental dependency pins
+        working-directory: clearcut
+        run: python3 ../viedit/scripts/patch-clearcut-verification.py gradle/verification-metadata.xml
 
       - name: Run strict QA tests, lint, and APK build
         working-directory: clearcut
