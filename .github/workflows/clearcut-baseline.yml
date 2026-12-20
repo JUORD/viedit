@@ -72,6 +72,12 @@ jobs:
         working-directory: clearcut
         run: python3 ../viedit/scripts/patch-clearcut-verification.py gradle/verification-metadata.xml
 
+      - name: Refresh dependency freshness from authoritative Maven metadata
+        working-directory: clearcut
+        run: |
+          python3 scripts/refresh_dependency_freshness.py --reviewed-on "$(date -u +%F)"
+          python3 scripts/check_dependency_freshness.py --as-of "$(date -u +%F)"
+
       - name: Run strict QA tests, lint, and APK build
         working-directory: clearcut
         run: |
@@ -96,5 +102,6 @@ jobs:
             clearcut/app/build/reports/tests/testQaUnitTest/**
             clearcut/app/build/reports/lint-results-qa.html
             clearcut/app/build/reports/lint-results-qa.sarif
+            clearcut/scripts/dependency_freshness_snapshot.json
           if-no-files-found: warn
           retention-days: 7
