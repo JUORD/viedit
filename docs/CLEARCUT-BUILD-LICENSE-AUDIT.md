@@ -46,11 +46,12 @@ The upstream snapshot records passing local compatibility probes for some pins, 
 
 ### Not established in this audit
 
-- A checked-in `.github/workflows/ci.yml` could not be retrieved, despite a test fixture naming it as an approved automation path. Do not assume an active CI pipeline exists.
-- A checked-in `gradle/verification-metadata.xml` was not found through the inspected repository search. The snapshot references strict dependency verification, but the actual verification metadata and its completeness must be confirmed from a clean checkout.
-- No clean-room build, dependency resolution, unit tests, lint, instrumentation tests, or APK signing verification was run here.
+- No `.github` directory or upstream CI workflow was present at the inspected upstream commit. A test fixture names `.github/workflows/ci.yml` as an approved automation path, but that workflow file is not in the repository tree.
+- **Correction to the first pass:** `gradle/verification-metadata.xml` is present (781,626 bytes; blob SHA `d4ae2a1c8049d561cd8db4944e20c116a965738c`). The earlier search missed it. The new remote workflow explicitly runs Gradle with `--dependency-verification strict`.
+- Upstream `master` was pinned to commit `b9e6430daba1fb781dc7bb9a1c532a78b63228dd` (2026-11-19). The commit is unsigned according to GitHub's commit verification metadata; pinning makes the input immutable but does not establish a verified author signature.
+- No clean-room build, dependency resolution, unit tests, lint, instrumentation tests, or APK signing verification has been run yet.
 
-**Required Viedit gate:** create a reproducible remote build pipeline that checks out a pinned upstream commit, verifies wrapper and native artifact hashes, resolves dependencies in strict mode, runs unit tests/lint/QA assemble, and uploads per-ABI debug APKs as CI artifacts. Do not put signing secrets in the repository.
+**Viedit action created:** `.github/workflows/clearcut-baseline.yml` checks out the exact upstream commit, installs Java 17 and Android SDK 37, checks for the wrapper/native artifacts, runs `:app:testQaUnitTest`, `:app:lintQa`, and `:app:assembleQa` with strict dependency verification, then uploads APKs and reports as a short-lived Actions artifact. It uses no release secrets and does not modify or copy upstream source into Viedit. The workflow is manual (`workflow_dispatch`) so the baseline build starts only when explicitly run from GitHub Actions.
 
 ## 3. Stale dependency and security evidence
 
